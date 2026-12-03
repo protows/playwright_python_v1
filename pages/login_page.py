@@ -1,0 +1,20 @@
+from playwright.sync_api import Page
+
+
+class LoginPage:
+    """Page Object for https://the-internet.herokuapp.com/login"""
+
+    def __init__(self, page: Page):
+        self.page = page
+        self.username_input = page.locator("#username")
+        self.password_input = page.locator("#password")
+        self.login_button = page.get_by_role("button", name="Login")
+        self.flash_message = page.locator("#flash")
+
+    def open(self):
+        self.page.goto("/login")
+
+    def login(self, username: str, password: str):
+        self.username_input.fill(username)
+        self.password_input.fill(password)
+        self.login_button.click()
